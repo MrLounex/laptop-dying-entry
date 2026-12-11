@@ -16,6 +16,7 @@ ENTRY = (
 
 def main() -> None:
     # Guard the bounty rules: one plain line, 1-120 characters.
+    # Checked here so a future edit to ENTRY fails loudly, not at grading.
     assert "\n" not in ENTRY
     assert 1 <= len(ENTRY) <= 120, f"Entry is {len(ENTRY)} characters (max 120)"
     assert "http" not in ENTRY.lower()
